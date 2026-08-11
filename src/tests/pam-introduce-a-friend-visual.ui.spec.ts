@@ -5,12 +5,13 @@ import { externalUrls } from '../constants/constants';
 // --------------------------------------------------------------------------------
 // Commands:
 // yarn test:chromium pam-introduce-a-friend-visual.ui.spec.ts --update-snapshots
-// yarn test:chromium pam-introduce-a-friend-visual.ui.spec.ts
+// yarn test:chromium pam-introduce-a-friend-visual.ui.spec.ts --headed (seems to give better screenshots than headless mode)
 // yarn test:chromium pam-introduce-a-friend-visual.ui.spec.ts --reporter=html
 // Reporter output is in playwright-report to zip and add to JIRA ticket.
+// https://pam-introduce-a-friend-master-n01.stage-cf.sky.com
 // --------------------------------------------------------------------------------
 test.use({
-  baseURL: 'https://pam-introduce-a-friend-master-u01.cf.dev-paas.bskyb.com',
+  baseURL: 'https://pam-introduce-a-friend-22381-n01.stage-cf.sky.com',
   javaScriptEnabled: true,
 });
 
@@ -123,7 +124,7 @@ test.describe('PAM Introduce A Friend - Not Found', () => {
     await page.waitForURL('**/refer-a-friend/');
     await expect(page.getByTestId('raf-home-faqs-section')).toBeVisible();
 
-    await expectVisualSnapshot(page, screenshotUtils, 'refer-a-friend-not-found-404-cta.png');
+    await expectVisualSnapshot(page, screenshotUtils, 'refer-a-friend-not-found-cta.png');
   });
 });
 
