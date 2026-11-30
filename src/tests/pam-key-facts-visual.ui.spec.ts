@@ -5,13 +5,22 @@ import { externalUrls } from 'constants/constants';
 // Example: https://pam-key-facts-21248-u01.cf.dev-paas.bskyb.com/key-facts?token=sps-ext-tkn-39bd5214-4939-4a9b-abb0-495d3bbe6808
 // Example: https://pam-key-facts-master-u01.cf.dev-paas.bskyb.com/key-facts?token=sps-ext-tkn-39bd5214-4939-4a9b-abb0-495d3bbe6808
 
+// --------------------------------------------------------------------------------
+// Commands:
+// yarn test:chromium pam-key-facts-visual.ui.spec.ts --update-snapshots
+// yarn test:chromium pam-key-facts-visual.ui.spec.ts --headed (seems to give better screenshots than headless mode)
+// yarn test:chromium pam-key-facts-visual.ui.spec.ts --headed --reporter=html
+// Reporter output is in playwright-report to zip and add to JIRA ticket.
+// --------------------------------------------------------------------------------
+
+
 test.use({
   javaScriptEnabled: true,
   baseURL:
-    'https://pam-key-facts-22273-u01.cf.dev-paas.bskyb.com/key-facts?token=sps-ext-tkn-d68eac40-c2fb-4ab0-bcbf-37cd27ffeb5d',
+    'https://pam-key-facts-23689-u01.cf.dev-paas.bskyb.com/key-facts?token=sps-ext-tkn-d62a1abf-1543-44ff-a283-ba3bd6ecf537',
 });
 
-const FOLDER_NAME = '__sentinel_245_screenshots__';
+const FOLDER_NAME = '__sentinel_321_screenshots__';
 
 test.beforeEach(async ({ page }) => {
   // Applies to *both* page and popup (newPage)
